@@ -14,7 +14,7 @@ app.get("/canteenlist/:userid",(req, res)=>{
 
   const userid = req.params.userid
 
-  fetch(`https://expenseapp-4d103-default-rtdb.firebaseio.com/alluserscanteenlist.json`)
+  fetch(`https://expenseapp-d6462-default-rtdb.firebaseio.com/alluserscanteenlist.json`)
   .then(response => {
     return response.json()
   })
@@ -31,7 +31,7 @@ app.get("/data/:activeuser",(req,res)=>{
 
   console.log(activeuser)
 
-  fetch(`https://expenseapp-4d103-default-rtdb.firebaseio.com/database/${activeuser}/plan.json`)
+  fetch(`https://expenseapp-d6462-default-rtdb.firebaseio.com/database/${activeuser}/plan.json`)
   .then(response => response.json())
   .then(data => 
     res.send(data)
@@ -42,7 +42,7 @@ app.get("/data/:activeuser",(req,res)=>{
 
 
 app.get("/get-emp-data",(req,res)=>{
-  fetch("https://expenseapp-4d103-default-rtdb.firebaseio.com/employeedetails.json")
+  fetch("https://expenseapp-d6462-default-rtdb.firebaseio.com/employeedetails.json")
   .then(response => {
     return response.json()
   })
@@ -57,7 +57,7 @@ app.put("/data/:currentuser/plan/:plandate",(req,res)=>{
   let userid = req.params.currentuser;
   let plandate = req.params.plandate;
 
-  fetch(`https://expenseapp-4d103-default-rtdb.firebaseio.com/database/${userid}/plan/${plandate}.json`,{
+  fetch(`https://expenseapp-d6462-default-rtdb.firebaseio.com/database/${userid}/plan/${plandate}.json`,{
     method:"put",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(req.body)
@@ -80,7 +80,7 @@ app.get("/database/:currentuser/plan/:plandate",(req,res)=>{
   let userid = req.params.currentuser
   let plandate = req.params.plandate
 
-fetch(`https://expenseapp-4d103-default-rtdb.firebaseio.com/database/${userid}/plan/${plandate}/visitstatus.json`)
+fetch(`https://expenseapp-d6462-default-rtdb.firebaseio.com/database/${userid}/plan/${plandate}/visitstatus.json`)
 .then(response => {
   return response.json()
 })
